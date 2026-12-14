@@ -73,7 +73,7 @@ The main experimental parameters include:
 | uniquenessRatio | 10 |
 | speckleWindowSize | 100 |
 | speckleRange | 2 |
-| Algorithm mode (current configuration) | MODE_HH |
+| Algorithm mode (current configuration) | MODE_SGBM_3WAY |
 | Number of measurements | 5 |
 | Warm-up computations | 1 |
 | Image resolution | 1282 × 1110 |
@@ -82,6 +82,8 @@ The algorithm mode and selected parameters can be changed in `src/main.cpp` to p
 ## Experiments
 
 Three experiments were performed to investigate the influence of selected StereoSGBM parameters.
+One warm-up computation is performed before the measurements.
+The average computation time is calculated from five measurements.
 
 ### Experiment 1 – Block Size
 
@@ -131,26 +133,19 @@ Requirements:
 - CMake
 - OpenCV
 
-Build the project:
+Build the project using CMake:
 
 ```bash
-cmake -S . -B build
+cmake -S . -B build -DOpenCV_DIR="C:/msys64/ucrt64/lib/cmake/opencv5"
 cmake --build build
 ```
+
+## Output
 
 Run the application from the project root directory:
 
 ```bash
 ./build/sgbm_app.exe
-```
-
-## Output
-
-The program saves the results in the `results/` directory:
-
-- Disparity visualization (`.png`)
-- Raw disparity data (`.yml`)
-- Computation time and valid pixel statistics displayed in the terminal.
 
 ## Author
 

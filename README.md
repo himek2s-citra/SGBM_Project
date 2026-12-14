@@ -20,14 +20,18 @@ The program processes a pair of stereo images, calculates a disparity map and me
 SGBM_Project/
 ├── CMakeLists.txt
 ├── README.md
+├── .gitignore
 ├── src/
 │   └── main.cpp
 ├── data/
 │   ├── aloeL.jpg
 │   └── aloeR.jpg
 ├── results/
-│   └── disparity maps and raw data
-└── build/
+│   ├── disparity_bs*.png
+│   ├── disparity_nd*.png
+│   ├── disparity_mode_*.png
+│   └── raw disparity data
+└── build/  (local build directory, not tracked by Git)
 ```
 
 ## Input Data
@@ -64,9 +68,17 @@ The main experimental parameters include:
 | blockSize | 7 |
 | P1 | 392 |
 | P2 | 1568 |
+| disp12MaxDiff | 1 |
+| preFilterCap | 31 |
+| uniquenessRatio | 10 |
+| speckleWindowSize | 100 |
+| speckleRange | 2 |
+| Algorithm mode (current configuration) | MODE_HH |
 | Number of measurements | 5 |
+| Warm-up computations | 1 |
 | Image resolution | 1282 × 1110 |
 
+The algorithm mode and selected parameters can be changed in `src/main.cpp` to perform experiments.
 ## Experiments
 
 Three experiments were performed to investigate the influence of selected StereoSGBM parameters.
